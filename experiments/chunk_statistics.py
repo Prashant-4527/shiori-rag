@@ -1,7 +1,7 @@
 """Compare chunk settings on the ingested pages, measured in tokens."""
 
 import statistics as st
-from functools import cache
+from functools import lru_cache
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
@@ -12,7 +12,7 @@ tokenizer = AutoTokenizer.from_pretrained("BAAI/bge-m3")
 END = tuple("。！？!?.」）)]】")
 
 
-@cache
+@lru_cache(maxsize=None)
 def tokens(text: str) -> int:
     return len(tokenizer.encode(text, add_special_tokens=False))
 

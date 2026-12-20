@@ -1,28 +1,27 @@
 [project]
 name = "shiori-rag"
 version = "0.1.0"
-description = "Bilingual (JA/EN) RAG over METI trade white papers, with page-level citations"
+description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "Prashant", email = "257387003+Prashant-4527@users.noreply.github.com" }
+    { name = "Prashant", email = "257387003+Prashant-4527@users.noreplay.github.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "fugashi>=1.5.2",
-    "langchain-text-splitters>=1.1.3",
+    "fugashi[unidic-lite]>=1.5.2",
+    "langchain-text-splitters>=1.2.0",
     "numpy>=2.4.6",
-    "ollama>=0.6.3",
-    "pdfplumber>=0.11.10",
-    "pymupdf>=2.0",
-    "pypdf>=6.21.2",
-    "sentence-transformers>=6.2.0",
-    "sudachidict-core>=20261015",
-    "sudachipy>=0.7.0",
-    "unidic-lite>=1.0.8",
+    "ollama>=0.6.5",
+    "pdfplumber>=0.11.11",
+    "pymupdf>=2.2",
+    "pypdf>=7.3.1",
+    "sentence-transformers>=6.3.0",
+    "sudachidict-core>=20260723",
+    "sudachipy<0.7",
 ]
 
 [project.scripts]
-shiori-rag = "shiori_rag:main"
+hakusho-rag = "hakusho_rag:main"
 
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
@@ -30,11 +29,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
-    "ruff>=0.17.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
-
-[tool.ruff.lint.per-file-ignores]
-# The downloader is intentionally invoked as "python scripts/download_meti.py".
-# Page counting is best-effort and must not make a successful download fail.
-"scripts/download_meti.py" = ["BLE001", "EXE001"]

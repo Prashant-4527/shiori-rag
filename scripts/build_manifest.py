@@ -27,14 +27,12 @@ def sha256(path):
     with path.open("rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
-
     return h.hexdigest()
 
 
 def load_existing():
     if not OUT.exists():
         return {}
-
     with OUT.open(encoding="utf-8-sig", newline="") as f:
         return {row["filename"]: row for row in csv.DictReader(f)}
 
@@ -54,8 +52,7 @@ def main():
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
-        writer.writerow(rows)
-
+        writer.writerows(rows)
     print(f"{len(rows)} documents written to {OUT}")
 
 
