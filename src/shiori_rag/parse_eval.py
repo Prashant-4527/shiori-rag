@@ -39,7 +39,6 @@ def junk_chars(text: str) -> int:
 def repeated_lines(pages: list[str], min_share: float = 0.5) -> list[tuple[str, int]]:
     """Lines that repeat across pages (headers, footers). Digits are masked so page numbers match."""
     counts: Counter[str] = Counter()
-
     for page in pages:
         seen = {
             re.sub(r"\d+", "#", line.strip())
