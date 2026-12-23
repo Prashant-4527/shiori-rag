@@ -2,13 +2,14 @@
 
 import csv
 import json
+import re
 from pathlib import Path
 
 from shiori_rag.config import DATA_DIR, PROCESSED_DIR, RAW_DIR
 from shiori_rag.extract import extract_pages
 from shiori_rag.normalize import clean_display, digit_share, search_form
 
-# Layout by the part name after the colon in pair_id.
+# Layout classification based on the document section in doc_id.
 LAYOUT = {
     "exec-summary": "prose",
     "p2-c3-s5_global-south-co-creation": "report",
@@ -17,6 +18,50 @@ LAYOUT = {
 }
 NEAR_EMPTY = 80  # fewer characters than this: a divider or cover page
 CHART_HEAVY = 0.25  # more digits than this: a page of chart labels
+
+
+def parse_document_metadata(row):
+    doc_id = row["doc_id"]
+
+    match = re.fullmatch(
+        r"(.+)_(en|ja)_(.+)",
+        doc_id,
+    )
+
+    if not match:
+        raise ValueError(
+            f"Invalid document ID format: {doc_id}"
+        )
+
+    corpus, inferred_lang, section = match.groups()
+
+    if section not in LAYOUT:
+        raise ValueError(
+            f"Unknown layout section '{section}' "
+            f"for document '{doc_id}'"
+        )
+
+    language = row.get("language", "").strip()
+    lang = language or inferred_lang
+
+    if lang not in {"en", "ja"}:
+        raise ValueError(
+            f"Unsupported language '{lang}' "
+            f"for document '{doc_id}'"
+        )
+
+    if lang != inferred_lang:
+        raise ValueError(
+            f"Language mismatch for '{doc_id}': "
+            f"manifest says '{lang}', "
+            f"document ID says '{inferred_lang}'"
+        )
+
+    return {
+        "corpus": corpus,
+        "lang": lang,
+        "layout": LAYOUT[section],
+    }
 
 
 def read_manifest():
@@ -28,7 +73,8 @@ def ingest():
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     records = []
     for row in read_manifest():
-        layout = LAYOUT[row["pair_id"].split(":")[1]]
+        metadata = parse_document_metadata(row)
+        layout = metadata["layout"]
         pages = extract_pages(
             RAW_DIR / row["filename"], drop_edges=(layout == "report")
         )
@@ -41,9 +87,9 @@ def ingest():
                 flags.append("chart_heavy")
             records.append(
                 {
-                    "doc_id": Path(row["filename"]).stem,
-                    "corpus": row["corpus"],
-                    "lang": row["lang"],
+                    "doc_id": row["doc_id"],
+                    "corpus": metadata["corpus"],
+                    "lang": metadata["lang"],
                     "file": row["filename"],
                     "pdf_page": page.pdf_page,
                     "layout": layout,
