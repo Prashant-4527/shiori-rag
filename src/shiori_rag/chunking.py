@@ -7,6 +7,7 @@ from functools import lru_cache
 
 from shiori_rag.config import PROCESSED_DIR
 from shiori_rag.normalize import search_form
+from shiori_rag.tokenization import japanese_words
 
 # Japanese: a sentence ends at 。！？ (plus closing brackets). The last alternative keeps the tail.
 _JA_SENTENCE = re.compile(r"[^。！？]*[。！？]+[」』）)]*|[^。！？]+")
@@ -15,20 +16,6 @@ _EN_SPLIT = re.compile(r"(?<![A-Z]\.)(?<=[.!?])\s+(?=[A-Z\[(\"“])")
 
 Length = Callable[[str], int]
 
-
-@lru_cache(maxsize=1)
-def _sudachi():
-    from sudachipy import dictionary
-
-    return dictionary.Dictionary().tokenizer()
-
-
-def japanese_words(text: str) -> list[str]:
-    from sudachipy import tokenizer
-
-    return [
-        m.surface() for m in _sudachi().tokenize(text, tokenizer.Tokenizer.SplitMode.C)
-    ]
 
 
 def split_sentences(paragraph: str, lang: str) -> list[str]:

@@ -12,7 +12,7 @@ MODES = ("A", "B", "C")
 def _sudachi():
     from sudachipy import dictionary
 
-    return dictionary.Dictionary().tokenizer()
+    return dictionary.Dictionary().create()
 
 
 def japanese_words(text: str, mode: str = "C") -> list[str]:
