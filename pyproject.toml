@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "faiss-cpu>=1.16.1",
     "fugashi[unidic-lite]>=1.5.2",
     "langchain-text-splitters>=1.2.0",
     "numpy>=2.4.6",
