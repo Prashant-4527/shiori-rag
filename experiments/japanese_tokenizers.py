@@ -9,7 +9,7 @@ from sudachipy import dictionary, tokenizer
 from shiori_rag.config import PROCESSED_DIR
 
 SPLIT = tokenizer.Tokenizer.SplitMode
-sudachi = dictionary.Dictionary().tokenizer()
+sudachi = dictionary.Dictionary().create()
 unidic = Tagger()
 
 with (PROCESSED_DIR / "pages.jsonl").open(encoding="utf-8") as fh:
