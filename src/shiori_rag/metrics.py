@@ -67,6 +67,19 @@ def bootstrap_ci(values: list[float], n: int = 1000, seed: int = 0) -> tuple[flo
     return means[int(n * 0.025)], means[int(n * 0.975) - 1]
 
 
+
+
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% interval for a yes/no rate. Unlike the bootstrap, it stays honest at 0% and 100%."""
+    if n == 0:
+        return 0.0, 1.0
+    p = successes / n
+    denom = 1 + z**2 / n
+    center = (p + z**2 / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
 def summarize(rows: list[dict], by: str | None = None) -> dict[str, dict[str, float]]:
     """Mean of each metric, overall or grouped by a column such as lang or type."""
     buckets = defaultdict(list)
@@ -78,6 +91,6 @@ def summarize(rows: list[dict], by: str | None = None) -> dict[str, dict[str, fl
         for metric in ("hit", "recall", "complete", "rr", "ndcg"):
             values = [r[metric] for r in items]
             result[name][metric] = sum(values) / len(values)
-        low, high = bootstrap_ci([r["hit"] for r in items])
+        low, high = wilson_interval(round(sum(r["hit"] for r in items)), len(items))
         result[name]["hit_ci"] = (low, high)
     return result
