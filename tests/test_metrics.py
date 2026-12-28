@@ -1,7 +1,7 @@
 import math
 import random
 
-from shiori_rag.metrics import bootstrap_ci, evaluate, ranked_pages, score_question, summarize
+from shiori_rag.metrics import bootstrap_ci, evaluate, ranked_pages, score_question, summarize, wilson_interval
 
 A, B, C, D = ("d", 1), ("d", 2), ("d", 3), ("d", 4)
 
@@ -81,3 +81,15 @@ def test_bootstrap_interval_contains_the_mean_and_shrinks_with_more_data():
     assert lo <= 0.5 <= hi
     lo2, hi2 = bootstrap_ci(large)
     assert (hi2 - lo2) < (hi - lo)
+
+
+
+def test_wilson_interval_is_not_degenerate_at_all_hits():
+    low, high = wilson_interval(19, 19)
+    assert 0.82 < low < 0.84 and high == 1.0
+
+
+def test_wilson_interval_matches_a_hand_calculation():
+    low, high = wilson_interval(5, 10)
+    assert math.isclose(low, 0.2366, abs_tol=1e-3) and math.isclose(high, 0.7634, abs_tol=1e-3)
+    assert wilson_interval(0, 0) == (0.0, 1.0)
