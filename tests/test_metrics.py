@@ -1,7 +1,14 @@
 import math
 import random
 
-from shiori_rag.metrics import bootstrap_ci, evaluate, ranked_pages, score_question, summarize, wilson_interval
+from shiori_rag.metrics import (
+    bootstrap_ci,
+    evaluate,
+    ranked_pages,
+    score_question,
+    summarize,
+    wilson_interval,
+)
 
 A, B, C, D = ("d", 1), ("d", 2), ("d", 3), ("d", 4)
 

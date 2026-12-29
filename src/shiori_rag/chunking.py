@@ -3,7 +3,6 @@
 import json
 import re
 from collections.abc import Callable
-from functools import lru_cache
 
 from shiori_rag.config import PROCESSED_DIR
 from shiori_rag.normalize import search_form

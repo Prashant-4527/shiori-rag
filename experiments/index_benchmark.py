@@ -6,7 +6,12 @@ import time
 import numpy as np
 
 from shiori_rag.ann import (
-    build_flat, build_hnsw, build_ivf, clustered_vectors, recall_at_k, search_all,
+    build_flat,
+    build_hnsw,
+    build_ivf,
+    clustered_vectors,
+    recall_at_k,
+    search_all,
 )
 from shiori_rag.chunking import chunk_corpus, read_pages
 from shiori_rag.embeddings import MODEL_NAME, Encoder, embed_corpus

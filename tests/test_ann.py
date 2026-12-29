@@ -1,7 +1,12 @@
 import numpy as np
 
 from shiori_rag.ann import (
-    build_flat, build_hnsw, build_ivf, clustered_vectors, recall_at_k, search_all,
+    build_flat,
+    build_hnsw,
+    build_ivf,
+    clustered_vectors,
+    recall_at_k,
+    search_all,
 )
 
 DIM, N, K = 32, 2000, 10
